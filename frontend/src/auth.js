@@ -1,4 +1,6 @@
-const API = 'http://localhost:5213/api/auth'
+import { API_BASE_URL } from './apiConfig'
+
+const API = `${API_BASE_URL}/auth`
 const TOKEN_KEY = 'salesflow.access-token'
 const EXPIRY_KEY = 'salesflow.access-token-expires-at'
 

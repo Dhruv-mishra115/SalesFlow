@@ -2,16 +2,17 @@ import SalesProcessFlow from './SalesProcessFlow'//bpf import  kiya hai //
 import { DoughnutChart, HorizontalBarChart, RevenueTrendChart } from './SalesCharts'
 import { useEffect, useRef, useState } from 'react'//react k hooks import kiya hai
 import { authFetch, clearSession, getTokenExpiry, login, logout, restoreSession } from './auth'
+import { API_BASE_URL } from './apiConfig'
 import './App.css'
 
-const API_URL = 'http://localhost:5213/api/leads'
-const CUSTOMERS_API_URL = 'http://localhost:5213/api/customers'
-const PRODUCTS_API_URL = 'http://localhost:5213/api/products'
-const OPPORTUNITIES_API_URL = 'http://localhost:5213/api/opportunities'
-const QUOTES_API_URL = 'http://localhost:5213/api/quotes'
-const ORDERS_API = "http://localhost:5213/api/orders";
-const USERS_API_URL = 'http://localhost:5213/api/users/sales-reps'
-const ASSISTANT_API_URL = 'http://localhost:5213/api/assistant/ask'
+const API_URL = `${API_BASE_URL}/leads`
+const CUSTOMERS_API_URL = `${API_BASE_URL}/customers`
+const PRODUCTS_API_URL = `${API_BASE_URL}/products`
+const OPPORTUNITIES_API_URL = `${API_BASE_URL}/opportunities`
+const QUOTES_API_URL = `${API_BASE_URL}/quotes`
+const ORDERS_API = `${API_BASE_URL}/orders`
+const USERS_API_URL = `${API_BASE_URL}/users/sales-reps`
+const ASSISTANT_API_URL = `${API_BASE_URL}/assistant/ask`
 // UI-only portfolio preview. Vite's DEV guard removes this path from production builds.
 const DEV_AUTH_BYPASS = import.meta.env.DEV && import.meta.env.VITE_ENABLE_DEV_AUTH_BYPASS === 'true'
 const PREVIEW_SESSION = { email: 'preview@salesflow.local', roles: ['Sales Rep'] }
@@ -29,7 +30,7 @@ const pageDescriptions = {
   'Create Account': 'Create a Sales Rep account for your organization.',
 }
 //Ye variables backend ke alag-alag API endpoints ke addresses store karte hain
-//jab frontend authFetch(API_URL) chalata hai, to woh http://localhost:5213/api/leads par request bhejta hai.
+// API_BASE_URL centralizes the backend origin for the application's API requests.
 const navigation = [
   ['▦', 'Dashboard'],
   ['◎', 'Leads'],
