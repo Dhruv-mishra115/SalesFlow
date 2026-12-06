@@ -1,0 +1,22 @@
+@SalesManagement.Api_HostAddress = http://localhost:5213
+@accessToken = <paste-access-token-from-login-response>
+
+### Sign in (replace placeholders before sending)
+POST {{SalesManagement.Api_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "<user@example.com>",
+  "password": "<password>"
+}
+
+###
+### Current authenticated user (replace @accessToken with the returned accessToken)
+GET {{SalesManagement.Api_HostAddress}}/api/auth/me
+Authorization: Bearer {{accessToken}}
+Accept: application/json
+
+### Leads (requires a valid access token)
+GET {{SalesManagement.Api_HostAddress}}/api/leads
+Authorization: Bearer {{accessToken}}
+Accept: application/json

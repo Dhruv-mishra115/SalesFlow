@@ -1,0 +1,31 @@
+.sales-process {
+  margin: 0 0 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--border-color, #e5e7eb);
+  border-radius: 16px;
+  background: var(--card-bg, #fff);
+  box-shadow: 0 4px 14px rgba(24, 48, 92, .045);
+}
+.sales-process-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.sales-process-heading h2 { margin: 0 0 5px; font-size: 17px; color: #183454; }
+.sales-process-heading p, .sales-process-overview { margin: 0; color: #7b8494; font-size: 12px; line-height: 1.5; }
+.sales-process-loading { color: #667085; font-size: 12px; white-space: nowrap; }
+.sales-process-stages { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.sales-process-stage { display: flex; min-width: 0; flex-direction: column; align-items: stretch; gap: 7px; padding: 11px; border: 1px solid #e5e9f0; border-radius: 12px; background: #f8fafc; color: #667085; }
+.sales-process-stage.complete { border-color: #b7e2cc; background: #effaf4; color: #167347; }
+.sales-process-stage.current { border-color: #9db9fb; background: #f1f6ff; color: #2157be; box-shadow: 0 0 0 2px rgba(59, 111, 220, .08); }
+.sales-process-stage.upcoming { color: #737e8f; }
+.sales-process-stage-link { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 0; border: 0; background: transparent; color: inherit; font: inherit; font-size: 12px; font-weight: 700; text-align: left; cursor: pointer; }
+.sales-process-stage-link:hover { text-decoration: underline; }
+.sales-process-stage-link:focus-visible, .sales-process-stage select:focus-visible { outline: 3px solid rgba(49, 91, 233, .28); outline-offset: 2px; }
+.sales-process-marker { display: grid; flex: 0 0 27px; width: 27px; height: 27px; place-items: center; border: 1px solid #d4dae4; border-radius: 50%; background: #fff; color: #667085; }
+.sales-process-stage.complete .sales-process-marker { border-color: #16945c; background: #16945c; color: #fff; }
+.sales-process-stage.current .sales-process-marker { border-color: #2862d4; background: #2862d4; color: #fff; }
+.sales-process-record-label { min-height: 30px; color: #45546a; font-size: 11px; line-height: 1.4; overflow-wrap: anywhere; }
+.sales-process-stage select { box-sizing: border-box; width: 100%; min-width: 0; padding: 7px; border: 1px solid #dce3f0; border-radius: 8px; background: #fff; color: #34435d; font: inherit; font-size: 11px; }
+.sales-process-status, .sales-process-empty { min-height: 30px; color: #475467; font-size: 10px; line-height: 1.45; overflow-wrap: anywhere; }
+.sales-process-status { padding: 6px 8px; border-radius: 7px; background: rgba(255,255,255,.7); }
+.sales-process-blocker { min-height: 31px; color: #8b5600; font-size: 10px; line-height: 1.4; }
+.sales-process-overview { margin-top: 10px; }
+@media (max-width: 1050px) { .sales-process-stages { grid-template-columns: repeat(3, minmax(155px, 1fr)); } }
+@media (max-width: 650px) { .sales-process { padding: 15px 12px; } .sales-process-stages { display: flex; overflow-x: auto; padding: 2px 1px 8px; scroll-snap-type: x mandatory; } .sales-process-stage { flex: 0 0 min(78vw, 245px); scroll-snap-align: start; } }

@@ -1,0 +1,86 @@
+# Frontend dependencies and generated output
+**/node_modules/
+**/dist/
+**/dist-ssr/
+**/.vite/
+coverage/
+
+# .NET build, publish, IDE, and test output
+**/bin/
+**/obj/
+**/publish/
+**/TestResults/
+auth-build/
+**/auth-build/
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Local environment and override files. Keep safe examples commit-able.
+.env
+.env.*
+!.env.example
+!.env.*.example
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Keep appsettings files visible for review. Store local secrets in User Secrets
+# or environment variables instead of appsettings*.json.
+
+# Logs and temporary files
+logs/
+**/logs/
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.temp
+*.swp
+*.swo
+~$*
+
+# Local database files and backups
+*.dump
+*.backup
+*.bak
+*.db
+*.sqlite
+*.sqlite3
+*.mdf
+*.ldf
+*.sql.gz
+
+# Generated Identity migration SQL (the EF migration is the source of truth)
+/SalesManagement.Api/auth-migration.sql
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.pem
+*.key
+*.crt
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Ignore editor-personal files, but allow shared project settings.
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/snippets/
+**/.vscode/*
+!**/.vscode/extensions.json
+!**/.vscode/settings.json
+!**/.vscode/tasks.json
+!**/.vscode/snippets/
+.idea/

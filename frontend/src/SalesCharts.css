@@ -1,0 +1,30 @@
+.chart-scroll { width: 100%; min-width: 0; overflow-x: auto; }
+.bar-chart, .revenue-chart { display: block; width: 100%; min-width: 420px; overflow: visible; }
+.chart-gridline { stroke: #e8edf5; stroke-width: 1; stroke-dasharray: 3 5; }
+.chart-axis-label { fill: #8792a5; font: 10px 'DM Sans', sans-serif; }
+.chart-category-label { fill: #49566d; font: 11px 'DM Sans', sans-serif; }
+.chart-value-label { fill: #35435b; font: 600 11px 'DM Sans', sans-serif; }
+.chart-bar-track { fill: #f0f3f8; }
+.chart-bar { transition: opacity .16s ease; }
+.bar-chart g:hover .chart-bar { opacity: .82; }
+.chart-message { margin: 14px 0; color: #7b8799; font-size: 12px; line-height: 1.6; }
+.chart-error { color: #a53f49; }
+.doughnut-layout { display: grid; grid-template-columns: minmax(135px, .8fr) minmax(150px, 1fr); align-items: center; gap: 18px; min-height: 190px; }
+.doughnut-chart { display: block; width: min(100%, 190px); margin: auto; }
+.doughnut-track, .doughnut-segment { fill: none; stroke-width: 17; }
+.doughnut-track { stroke: #eff2f7; }
+.doughnut-segment { transform: rotate(-90deg); transform-origin: 72px 72px; stroke-linecap: butt; }
+.doughnut-total { fill: #1d2b46; font: 800 24px 'Manrope', sans-serif; }
+.doughnut-caption { fill: #8490a4; font: 10px 'DM Sans', sans-serif; }
+.chart-legend { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.chart-legend li { display: grid; grid-template-columns: 10px minmax(0,1fr) auto; align-items: center; gap: 9px; color: #66738a; font-size: 12px; }
+.chart-legend-swatch { width: 9px; height: 9px; border-radius: 3px; }
+.chart-legend strong { color: #33425c; font-variant-numeric: tabular-nums; }
+.revenue-chart { min-width: 520px; }
+.revenue-line { fill: none; stroke: #4967e8; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.revenue-point { fill: #fff; stroke: #4967e8; stroke-width: 2.5; }
+@media (max-width: 560px) {
+  .doughnut-layout { grid-template-columns: 1fr; gap: 12px; }
+  .chart-legend { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .chart-bar { transition: none; } }
