@@ -9,6 +9,31 @@ using SalesManagement.Api.Data;
 using SalesManagement.Api.Services;
 //  application and loads configuration banata hai including settings and command-line arguments.
 var builder = WebApplication.CreateBuilder(args);
+var renderPort = Environment.GetEnvironmentVariable("PORT");
+if (!string.IsNullOrWhiteSpace(renderPort))
+{
+    if (!int.TryParse(renderPort, out var port) || port is < 1 or > 65535)
+        throw new InvalidOperationException("PORT must be a valid TCP port number.");
+
+    builder.WebHost.UseUrls($"http://0.0.0.0:{port}");
+}
+
+var allowedOrigins = builder.Configuration.GetSection("Cors:AllowedOrigins")
+    .Get<string[]>()?
+    .Where(origin => !string.IsNullOrWhiteSpace(origin))
+    .Select(origin => origin.Trim())
+    .Distinct(StringComparer.OrdinalIgnoreCase)
+    .ToArray() ?? Array.Empty<string>();
+
+if (allowedOrigins.Length == 0 && builder.Environment.IsDevelopment())
+    allowedOrigins = new[] { "http://localhost:5173" };
+
+if (allowedOrigins.Length == 0)
+    throw new InvalidOperationException("Configure Cors:AllowedOrigins with the frontend origin for this environment.");
+
+if (allowedOrigins.Contains("*", StringComparer.Ordinal))
+    throw new InvalidOperationException("Cors:AllowedOrigins must contain explicit origins, not a wildcard.");
+
 //yaha apan services register karte hai jo application ki need hoti hai
 builder.Services.AddControllers().AddJsonOptions(options =>
     options.JsonSerializerOptions.ReferenceHandler = System.Text.Json.Serialization.ReferenceHandler.IgnoreCycles);
@@ -45,7 +70,7 @@ builder.Services.AddRateLimiter(options =>
         }));
 });
 builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
-    policy.WithOrigins("http://localhost:5173").AllowAnyHeader().AllowAnyMethod()));
+    policy.WithOrigins(allowedOrigins).AllowAnyHeader().AllowAnyMethod()));
 builder.Services.AddHttpClient<GeminiAssistantService>(client => client.Timeout = TimeSpan.FromSeconds(25))
     .RedactLoggedHeaders(new[] { "x-goog-api-key" });
 builder.Services.AddScoped<SalesAssistantSummaryService>();
